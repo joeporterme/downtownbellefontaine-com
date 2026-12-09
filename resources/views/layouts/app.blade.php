@@ -250,6 +250,26 @@
                             </div>
                         </div>
                     </div>
+                    {{-- Contact dropdown (Contact + Claim Your Business) --}}
+                    <div class="relative group">
+                        <button type="button" class="flex items-center gap-1.5 text-theme-secondary hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium text-[15px]" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa-duotone fa-light fa-envelope text-primary-500"></i>
+                            <span>Contact</span>
+                            <i class="fa-duotone fa-light fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute right-0 top-full pt-3 w-64 hidden group-hover:block group-focus-within:block z-50">
+                            <div class="bg-theme-primary border border-theme rounded-xl shadow-lg overflow-hidden py-2">
+                                <a href="{{ route('pages.contact') }}" class="flex items-start gap-3 px-4 py-2.5 text-sm text-theme-secondary hover:bg-theme-tertiary hover:text-primary-500 transition-colors">
+                                    <i class="fa-duotone fa-light fa-envelope w-4 mt-0.5 text-primary-500"></i>
+                                    <span><span class="font-medium block">Contact Us</span><span class="text-xs text-theme-tertiary">Questions, ideas &amp; events</span></span>
+                                </a>
+                                <a href="{{ route('business-claims.create') }}" class="flex items-start gap-3 px-4 py-2.5 text-sm text-theme-secondary hover:bg-theme-tertiary hover:text-primary-500 transition-colors">
+                                    <i class="fa-duotone fa-light fa-store w-4 mt-0.5 text-primary-500"></i>
+                                    <span><span class="font-medium block">Claim Your Business</span><span class="text-xs text-theme-tertiary">Update or add your listing</span></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                     {{-- More dropdown (Blog + Revitalization) --}}
                     <div class="relative group">
                         <button type="button" class="flex items-center gap-1.5 text-theme-secondary hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium text-[15px]" aria-haspopup="true" aria-expanded="false">
@@ -270,10 +290,6 @@
                             </div>
                         </div>
                     </div>
-                    <a href="{{ route('pages.contact') }}" class="flex items-center gap-1.5 text-theme-secondary hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium text-[15px]">
-                        <i class="fa-duotone fa-light fa-envelope text-primary-500"></i>
-                        <span>Contact</span>
-                    </a>
                     <a href="{{ route('pages.map') }}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white transition-colors font-semibold text-[15px]">
                         <i class="fa-duotone fa-light fa-map-location-dot"></i>
                         <span>Map</span>
@@ -368,6 +384,16 @@
                         <span>Day Agendas</span>
                     </a>
                 </div>
+                <a href="{{ route('pages.contact') }}" class="flex items-center gap-3 py-2.5 text-theme-secondary hover:text-primary-500">
+                    <i class="fa-duotone fa-light fa-envelope w-5 text-center text-primary-500"></i>
+                    <span>Contact Us</span>
+                </a>
+                <div class="pl-8 space-y-1">
+                    <a href="{{ route('business-claims.create') }}" class="flex items-center gap-3 py-2 text-sm text-theme-tertiary hover:text-primary-500">
+                        <i class="fa-duotone fa-light fa-store w-4 text-center text-primary-400"></i>
+                        <span>Claim Your Business</span>
+                    </a>
+                </div>
                 <div class="flex items-center gap-3 py-2.5 text-theme-secondary">
                     <i class="fa-duotone fa-light fa-ellipsis w-5 text-center text-primary-500"></i>
                     <span>More</span>
@@ -385,10 +411,6 @@
                 <a href="{{ route('pages.map') }}" class="flex items-center gap-3 py-2.5 text-theme-secondary hover:text-primary-500">
                     <i class="fa-duotone fa-light fa-map-location-dot w-5 text-center text-primary-500"></i>
                     <span>Map</span>
-                </a>
-                <a href="{{ route('pages.contact') }}" class="flex items-center gap-3 py-2.5 text-theme-secondary hover:text-primary-500">
-                    <i class="fa-duotone fa-light fa-envelope w-5 text-center text-primary-500"></i>
-                    <span>Contact Us</span>
                 </a>
                 <div class="border-t border-theme pt-2 mt-2">
                     @auth

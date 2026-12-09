@@ -11,7 +11,7 @@
         <div class="absolute inset-0 bg-gradient-to-b from-primary-900/40 to-primary-900/70"></div>
     </div>
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
-        <p class="text-accent-400 font-display text-lg sm:text-xl mb-3">We'd Love to Hear From You</p>
+        <p class="text-accent-400 font-display text-lg sm:text-xl mb-3">We Love Hearing From You</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white mb-6">Contact Us</h1>
         <p class="text-primary-200 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
             Questions about visiting, businesses, events, or how to get involved? Drop us a note -- we read every one.
@@ -22,6 +22,23 @@
 {{-- Form + Contact Info --}}
 <section class="py-16 bg-theme-primary">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {{-- Business owners: send them straight to the claim form instead of the inbox. --}}
+        <div class="mb-10 rounded-2xl border-2 border-accent-300 dark:border-accent-700 bg-accent-50 dark:bg-accent-950/30 p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-accent-500 text-white flex items-center justify-center">
+                <i class="fa-duotone fa-light fa-store text-2xl"></i>
+            </div>
+            <div class="flex-1">
+                <h2 class="text-xl sm:text-2xl font-bold text-theme-primary">Own or manage a downtown business?</h2>
+                <p class="text-theme-secondary mt-1">
+                    To update your listing in the business directory, or to get your business added, use our Claim Your Business form.
+                    It goes straight to the team that manages the directory, so it's the fastest way to get your details changed.
+                </p>
+            </div>
+            <a href="{{ route('business-claims.create') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-colors shrink-0">
+                <i class="fa-duotone fa-light fa-badge-check"></i> Claim Your Business
+            </a>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {{-- Form --}}
             <div class="lg:col-span-2 order-2 lg:order-1">
@@ -107,6 +124,15 @@
                                         <option value="{{ $option }}" {{ old('subject') === $option ? 'selected' : '' }}>{{ $option }}</option>
                                     @endforeach
                                 </select>
+                                <p id="listing-hint" class="{{ old('subject') === 'Business Listing' ? '' : 'hidden' }} mt-2 text-sm text-accent-700 dark:text-accent-300">
+                                    <i class="fa-duotone fa-light fa-circle-info mr-1"></i>
+                                    Updating or adding a listing? The <a href="{{ route('business-claims.create') }}" class="font-semibold underline">Claim Your Business form</a> is faster.
+                                </p>
+                                <script>
+                                    document.getElementById('subject').addEventListener('change', function () {
+                                        document.getElementById('listing-hint').classList.toggle('hidden', this.value !== 'Business Listing');
+                                    });
+                                </script>
                             </div>
                         </div>
 

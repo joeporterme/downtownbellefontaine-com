@@ -244,6 +244,19 @@ class BusinessClaimTest extends TestCase
             ->assertSee('Open listing');
     }
 
+    public function test_contact_page_and_menu_point_owners_to_the_claim_form(): void
+    {
+        $this->get('/contact')->assertOk()
+            ->assertSee('Own or manage a downtown business?')
+            ->assertSee('id="listing-hint"', false);
+
+        // Contact is a dropdown with Claim Your Business, and More comes after it.
+        $html = $this->get('/')->getContent();
+        $nav = substr($html, strpos($html, '<span>Plan a Visit</span>'));
+        $this->assertLessThan(strpos($nav, '<span>More</span>'), strpos($nav, '<span>Contact</span>'));
+        $this->assertStringContainsString(route('business-claims.create'), $nav);
+    }
+
     public function test_verified_owner_still_reaches_the_portal(): void
     {
         $user = User::factory()->create(['role' => 'business_owner']);
