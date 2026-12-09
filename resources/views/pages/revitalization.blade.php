@@ -91,6 +91,7 @@
     $pairs = [
         // [file, title, note, business slug, aspect]
         ['brewfontaine', 'Brewfontaine', 'A 1950s diner, now Ohio\'s #1 beer bar', 'brewfontaine', 'aspect-[4/5]'],
+        ['opera-block', 'The Opera Block', 'Boarded up for years, now a downtown landmark again', null, 'aspect-[3/2]'],
         ['build-flying-pepper', 'BUILD + The Flying Pepper', 'Coworking upstairs, tacos and tequila downstairs', 'the-flying-pepper-cantina', 'aspect-[4/3]'],
         ['rainbow-row', 'Rainbow Row', 'A tired block, painted back to life', null, 'aspect-[4/3]'],
         ['six-hundred-downtown', 'Six Hundred Downtown', 'World-champion pizza and a patio full of people', 'six-hundred-downtown', 'aspect-[4/3]'],
