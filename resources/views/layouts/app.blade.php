@@ -223,6 +223,10 @@
                                     <i class="fa-duotone fa-light fa-book-open w-4 mt-0.5 text-primary-500"></i>
                                     <span><span class="font-medium block">Visitors Guide</span><span class="text-xs text-theme-tertiary">Holiday shopping guide (PDF)</span></span>
                                 </a>
+                                <a href="{{ route('pages.photo-spots') }}" class="flex items-center gap-3 px-4 py-2.5 text-sm text-theme-secondary hover:bg-theme-tertiary hover:text-primary-500 transition-colors">
+                                    <i class="fa-duotone fa-light fa-camera-retro w-4 text-primary-500"></i>
+                                    <span>Murals &amp; Photo Spots</span>
+                                </a>
                                 <a href="{{ route('pages.historic-walking-tour') }}" class="flex items-center gap-3 px-4 py-2.5 text-sm text-theme-secondary hover:bg-theme-tertiary hover:text-primary-500 transition-colors">
                                     <i class="fa-duotone fa-light fa-person-walking w-4 text-primary-500"></i>
                                     <span>Historic Walking Tour</span>
@@ -338,6 +342,10 @@
                     <a href="/files/holiday-shopping-guide-2026.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 py-2 text-sm text-theme-tertiary hover:text-primary-500">
                         <i class="fa-duotone fa-light fa-book-open w-4 text-center text-primary-400"></i>
                         <span>Visitors Guide (PDF)</span>
+                    </a>
+                    <a href="{{ route('pages.photo-spots') }}" class="flex items-center gap-3 py-2 text-sm text-theme-tertiary hover:text-primary-500">
+                        <i class="fa-duotone fa-light fa-camera-retro w-4 text-center text-primary-400"></i>
+                        <span>Murals &amp; Photo Spots</span>
                     </a>
                     <a href="{{ route('pages.historic-walking-tour') }}" class="flex items-center gap-3 py-2 text-sm text-theme-tertiary hover:text-primary-500">
                         <i class="fa-duotone fa-light fa-person-walking w-4 text-center text-primary-400"></i>

@@ -59,6 +59,7 @@ class CrawlerController extends Controller
             '',
             '## Explore',
             $link('Things to Do', '/things-to-do', 'Attractions, entertainment, the Holland Theatre, and nearby destinations like Mad River Mountain and Indian Lake.'),
+            $link('Murals & Photo Spots', '/photo-spots', 'Umbrella Avenue, the Dolly Parton phone booth, the Bigfoot mural, Buzz & Bloom Alley, America\'s Shortest Street and seasonal photo stops.'),
             $link('Places to Shop', '/places-to-shop', 'Local boutiques, antiques, gifts, toys, and specialty shops.'),
             $link('Food & Drinks', '/food-drinks', 'Restaurants, breweries, coffee, and dessert — including world-champion pizza and Brewfontaine craft beer.'),
             $link('Where to Stay', '/stay', 'Historic downtown lofts and nearby lodging.'),

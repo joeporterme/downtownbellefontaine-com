@@ -51,15 +51,23 @@
                 ['fa-golf-flag-hole', 'Indoor Mini Golf'],
                 ['fa-crosshairs', 'Laser Tag'],
                 ['fa-bowling-ball-pin', 'Duckpin Bowling'],
-                ['fa-camera-retro', 'Photo Ops'],
+                ['fa-camera-retro', 'Murals & Photo Spots', 'pages.photo-spots'],
                 ['fa-landmark-dome', 'History Museum'],
                 ['fa-person-walking', 'Historic Walking Tour'],
                 ['fa-masks-theater', 'Live Shows'],
-            ] as [$icon, $label])
-                <div class="bg-theme-primary rounded-xl border border-theme p-5 text-center card-hover">
-                    <i class="fa-duotone fa-light {{ $icon }} text-3xl text-primary-500 mb-3"></i>
-                    <p class="font-semibold text-theme-primary text-sm">{{ $label }}</p>
-                </div>
+            ] as $item)
+                @if(isset($item[2]))
+                    <a href="{{ route($item[2]) }}" class="block bg-theme-primary rounded-xl border border-accent-400 ring-1 ring-accent-300/60 p-5 text-center card-hover">
+                        <i class="fa-duotone fa-light {{ $item[0] }} text-3xl text-primary-500 mb-3"></i>
+                        <p class="font-semibold text-theme-primary text-sm">{{ $item[1] }}</p>
+                        <p class="text-xs text-accent-600 dark:text-accent-400 mt-1 font-medium">See all the spots &rarr;</p>
+                    </a>
+                @else
+                    <div class="bg-theme-primary rounded-xl border border-theme p-5 text-center card-hover">
+                        <i class="fa-duotone fa-light {{ $item[0] }} text-3xl text-primary-500 mb-3"></i>
+                        <p class="font-semibold text-theme-primary text-sm">{{ $item[1] }}</p>
+                    </div>
+                @endif
             @endforeach
         </div>
     </div>

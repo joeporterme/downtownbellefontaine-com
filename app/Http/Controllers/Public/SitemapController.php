@@ -40,6 +40,7 @@ class SitemapController extends Controller
         foreach (['businesses.index', 'events.index', 'blog.index'] as $name) {
             $urls[] = ['loc' => route($name), 'changefreq' => 'weekly', 'priority' => '0.6'];
         }
+        $urls[] = ['loc' => route('pages.photo-spots'), 'changefreq' => 'monthly', 'priority' => '0.7'];
 
         // Business category landing pages.
         \App\Models\BusinessCategory::query()->get(['slug', 'updated_at'])->each(function ($cat) use (&$urls) {

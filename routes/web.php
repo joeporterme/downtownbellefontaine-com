@@ -17,6 +17,7 @@ Route::get('/', [App\Http\Controllers\Public\HomeController::class, 'index'])->n
 
 // Public Pages
 Route::get('/things-to-do', [App\Http\Controllers\Public\PageController::class, 'thingsToDo'])->name('pages.things-to-do');
+Route::view('/photo-spots', 'pages.photo-spots')->name('pages.photo-spots');
 Route::get('/places-to-shop', [App\Http\Controllers\Public\PageController::class, 'placesToShop'])->name('pages.places-to-shop');
 Route::get('/food-drinks', [App\Http\Controllers\Public\PageController::class, 'foodDrinks'])->name('pages.food-drinks');
 Route::get('/stay', [App\Http\Controllers\Public\PageController::class, 'stay'])->name('pages.stay');
