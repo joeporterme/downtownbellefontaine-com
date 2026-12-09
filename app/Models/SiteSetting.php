@@ -15,6 +15,7 @@ class SiteSetting extends Model
         'contact_email',
         'contact_form_recipients',
         'event_submission_recipients',
+        'business_claim_recipients',
         'contact_phone',
         'address',
         'city',
@@ -32,6 +33,7 @@ class SiteSetting extends Model
     protected $casts = [
         'contact_form_recipients' => 'array',
         'event_submission_recipients' => 'array',
+        'business_claim_recipients' => 'array',
     ];
 
     /**
@@ -62,6 +64,17 @@ class SiteSetting extends Model
     public function eventRecipients(): array
     {
         return static::cleanEmails($this->event_submission_recipients) ?: $this->contactRecipients();
+    }
+
+    /**
+     * Where claim / add-your-business requests go: the addresses set in the
+     * admin, or the contact form recipients when none are set.
+     *
+     * @return array<int, string>
+     */
+    public function businessClaimRecipients(): array
+    {
+        return static::cleanEmails($this->business_claim_recipients) ?: $this->contactRecipients();
     }
 
     /**

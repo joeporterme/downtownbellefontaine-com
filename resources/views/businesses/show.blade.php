@@ -260,6 +260,17 @@
                         @endif
                     </div>
 
+                    {{-- Claim this listing --}}
+                    <div class="mt-6 pt-6 border-t border-theme">
+                        <p class="text-sm font-semibold text-theme-primary">Is this your business?</p>
+                        <p class="text-sm text-theme-tertiary mt-1 mb-3">Claim this listing to keep your details up to date.</p>
+                        <a href="{{ route('business-claims.create', ['business' => $business->slug]) }}"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-primary-600 text-primary-700 dark:text-primary-300 dark:border-primary-400 font-semibold text-sm hover:bg-primary-600 hover:text-white dark:hover:bg-primary-500 transition-colors">
+                            <i class="fa-duotone fa-light fa-badge-check"></i>
+                            Claim This Business
+                        </a>
+                    </div>
+
                     {{-- Map init --}}
                     @if($hasMap)
                         @push('scripts')

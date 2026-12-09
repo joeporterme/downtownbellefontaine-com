@@ -17,6 +17,11 @@
                 </h1>
                 <p class="text-theme-secondary mt-1">Discover local businesses in Downtown Bellefontaine</p>
             </div>
+            <a href="{{ route('business-claims.create') }}"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-primary-600 text-primary-700 dark:text-primary-300 dark:border-primary-400 font-semibold text-sm hover:bg-primary-600 hover:text-white dark:hover:bg-primary-500 transition-colors shrink-0">
+                <i class="fa-duotone fa-light fa-store"></i>
+                Claim Your Business
+            </a>
         </div>
 
         {{-- Category Filter --}}

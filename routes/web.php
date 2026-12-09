@@ -4,7 +4,6 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
-use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Business\BusinessController;
 use App\Http\Controllers\Business\DashboardController;
@@ -60,6 +59,15 @@ Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.sho
 Route::get('/day-agendas', [App\Http\Controllers\Public\DayAgendaController::class, 'index'])->name('day-agendas.index');
 Route::get('/day-agenda/{dayAgenda:slug}', [App\Http\Controllers\Public\DayAgendaController::class, 'show'])->name('day-agendas.show');
 
+// Claim / add your business (review queue; never edits a listing directly)
+Route::get('/claim-your-business', [App\Http\Controllers\Public\BusinessClaimController::class, 'create'])->name('business-claims.create');
+Route::get('/claim-your-business/listing/{business}', [App\Http\Controllers\Public\BusinessClaimController::class, 'prefill'])
+    ->whereNumber('business')->middleware('throttle:60,1')->name('business-claims.prefill');
+Route::post('/claim-your-business', [App\Http\Controllers\Public\BusinessClaimController::class, 'store'])
+    ->middleware('throttle:5,1')->name('business-claims.store');
+// The old self-serve owner sign-up was replaced by the claim form.
+Route::permanentRedirect('/register', '/claim-your-business');
+
 // Public Business Directory
 Route::get('/businesses', [PublicBusinessController::class, 'index'])->name('businesses.index');
 Route::get('/businesses/category/{category:slug}', [PublicBusinessController::class, 'category'])->name('businesses.category');
@@ -67,8 +75,6 @@ Route::get('/businesses/{business:slug}', [PublicBusinessController::class, 'sho
 
 // Authentication
 Route::middleware('guest')->group(function () {
-    Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:5,1');
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login');
     Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');

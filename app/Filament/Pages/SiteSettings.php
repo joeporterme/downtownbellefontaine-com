@@ -82,6 +82,16 @@ class SiteSettings extends Page
                             ->nestedRecursiveRules(['email'])
                             ->helperText('Add as many addresses as you like. Every submission also waits under Events with a Pending status. If this is left empty, the Contact Form addresses above are used.'),
                     ]),
+                Section::make('Claim Your Business')
+                    ->description('Who gets an email when someone claims an existing listing or asks to add their business.')
+                    ->schema([
+                        TagsInput::make('business_claim_recipients')
+                            ->label('Send business requests to')
+                            ->placeholder('Type an email and press Enter')
+                            ->splitKeys(['Tab', ',', ' '])
+                            ->nestedRecursiveRules(['email'])
+                            ->helperText('Add as many addresses as you like. Every request is also saved under Businesses › Listing Requests. If this is left empty, the Contact Form addresses above are used.'),
+                    ]),
                 Section::make('Social Media')
                     ->columns(2)
                     ->schema([

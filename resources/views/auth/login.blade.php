@@ -96,8 +96,8 @@
 
         {{-- Footer link --}}
         <p class="text-center mt-6 text-theme-tertiary text-sm">
-            Don't have an account?
-            <a href="{{ route('register') }}" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">Create one for free</a>
+            Own a downtown business?
+            <a href="{{ route('business-claims.create') }}" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">Claim your listing</a>
         </p>
     </div>
 </div>
