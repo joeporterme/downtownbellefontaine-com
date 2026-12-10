@@ -6,7 +6,11 @@
 @section('content')
 <div class="py-12 bg-theme-primary">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        @php
+            $q = $search !== '' ? ['q' => $search] : [];
+            $resetUrl = isset($category) ? route('businesses.category', $category) : route('businesses.index');
+        @endphp
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-theme-primary">
                     @if(isset($category))
@@ -17,31 +21,43 @@
                 </h1>
                 <p class="text-theme-secondary mt-1">Discover local businesses in Downtown Bellefontaine</p>
             </div>
-            <a href="{{ route('business-claims.create') }}"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-primary-600 text-primary-700 dark:text-primary-300 dark:border-primary-400 font-semibold text-sm hover:bg-primary-600 hover:text-white dark:hover:bg-primary-500 transition-colors shrink-0">
-                <i class="fa-duotone fa-light fa-store"></i>
-                Claim Your Business
-            </a>
+
+            {{-- Search + Claim, side by side on the right --}}
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
+                <form method="GET" action="{{ $resetUrl }}" role="search" class="w-full sm:flex-1 lg:w-[26rem] lg:flex-none">
+                    <label for="directory-search" class="sr-only">Search businesses</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-4 flex items-center text-theme-tertiary pointer-events-none"><i class="fa-duotone fa-light fa-magnifying-glass"></i></span>
+                        <input id="directory-search" type="search" name="q" value="{{ $search }}" maxlength="100"
+                               placeholder="Search businesses, like pizza"
+                               class="w-full pl-11 {{ $search !== '' ? 'pr-36' : 'pr-28' }} py-2.5 rounded-full border border-theme bg-theme-secondary text-theme-primary placeholder:text-theme-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500 [&::-webkit-search-cancel-button]:hidden">
+                        <div class="absolute right-1.5 inset-y-0 flex items-center gap-1">
+                            @if($search !== '')
+                                <a href="{{ $resetUrl }}" title="Reset search" aria-label="Reset search"
+                                   class="w-8 h-8 flex items-center justify-center rounded-full text-theme-tertiary hover:bg-primary-100 hover:text-primary-700 dark:hover:bg-primary-900 dark:hover:text-primary-300 transition-colors">
+                                    <i class="fa-duotone fa-light fa-xmark"></i>
+                                </a>
+                            @endif
+                            <button type="submit" class="px-5 py-1.5 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors">Search</button>
+                        </div>
+                    </div>
+                </form>
+                <a href="{{ route('business-claims.create') }}"
+                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border-2 border-primary-600 text-primary-700 dark:text-primary-300 dark:border-primary-400 font-semibold text-sm hover:bg-primary-600 hover:text-white dark:hover:bg-primary-500 transition-colors shrink-0 whitespace-nowrap">
+                    <i class="fa-duotone fa-light fa-store"></i>
+                    Claim Your Business
+                </a>
+            </div>
         </div>
 
-        {{-- Search --}}
-        @php $q = $search !== '' ? ['q' => $search] : []; @endphp
-        <form method="GET" action="{{ isset($category) ? route('businesses.category', $category) : route('businesses.index') }}" role="search" class="mb-6">
-            <label for="directory-search" class="sr-only">Search businesses</label>
-            <div class="relative max-w-xl">
-                <span class="absolute inset-y-0 left-4 flex items-center text-theme-tertiary pointer-events-none"><i class="fa-duotone fa-light fa-magnifying-glass"></i></span>
-                <input id="directory-search" type="search" name="q" value="{{ $search }}" maxlength="100"
-                       placeholder="Search businesses, like pizza"
-                       class="w-full pl-11 pr-28 py-3 rounded-full border border-theme bg-theme-secondary text-theme-primary placeholder:text-theme-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500">
-                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-5 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors">Search</button>
+        @if($search !== '')
+            <div class="mb-6 flex flex-wrap items-center gap-3 text-sm text-theme-secondary">
+                <span>{{ $businesses->total() }} {{ Str::plural('result', $businesses->total()) }} for <span class="font-semibold text-theme-primary">"{{ $search }}"</span>@isset($category) in {{ $category->name }}@endisset</span>
+                <a href="{{ $resetUrl }}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-theme bg-theme-secondary text-theme-primary font-semibold hover:border-primary-500 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                    <i class="fa-duotone fa-light fa-rotate-left text-xs"></i> Reset search
+                </a>
             </div>
-            @if($search !== '')
-                <p class="mt-3 text-sm text-theme-secondary">
-                    {{ $businesses->total() }} {{ Str::plural('result', $businesses->total()) }} for <span class="font-semibold text-theme-primary">"{{ $search }}"</span>@isset($category) in {{ $category->name }}@endisset.
-                    <a href="{{ isset($category) ? route('businesses.category', $category) : route('businesses.index') }}" class="text-primary-700 dark:text-primary-300 font-semibold hover:underline ml-1">Clear search</a>
-                </p>
-            @endif
-        </form>
+        @endif
 
         {{-- Category Filter --}}
         <div class="mb-8 flex flex-wrap gap-2">

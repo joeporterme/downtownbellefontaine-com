@@ -55,7 +55,7 @@ class DirectoryFeaturedSearchTest extends TestCase
         $this->get('/businesses?q=pizza')->assertOk()->assertSee('Six Hundred Downtown')->assertDontSee('Rustic Boutique')->assertSee('1 result');
         $this->get('/businesses?q=Food')->assertSee('Six Hundred Downtown')->assertDontSee('Rustic Boutique');
         $this->get('/businesses?q=Columbus')->assertSee('Rustic Boutique')->assertDontSee('Six Hundred Downtown');
-        $this->get('/businesses?q=zzzz')->assertOk()->assertSee('No businesses match');
+        $this->get('/businesses?q=zzzz')->assertOk()->assertSee('No businesses match')->assertSee('Reset search');
         $this->get('/businesses/category/food-drinks?q=pizza')->assertOk()->assertSee('Six Hundred Downtown');
     }
 
@@ -63,7 +63,7 @@ class DirectoryFeaturedSearchTest extends TestCase
     {
         $this->listing('Secret Shop', ['status' => 'inactive']);
 
-        $this->get('/businesses?q=Secret')->assertOk()->assertSee('No businesses match');
+        $this->get('/businesses?q=Secret')->assertOk()->assertSee('No businesses match')->assertSee('Reset search');
     }
 
     public function test_stay_cards_link_straight_to_the_lodging_website(): void
