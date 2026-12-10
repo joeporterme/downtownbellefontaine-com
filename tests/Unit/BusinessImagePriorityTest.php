@@ -7,62 +7,45 @@ use App\Models\BusinessLocation;
 use Tests\TestCase;
 
 /**
- * The listing image resolves in priority order: curated photo > Street View
- * snapshot > featured image > null. Only a real Street View snapshot should
- * flag hasStreetView (which drives the vibrance filter + avatar de-dup).
- * These are pure accessors, exercised here without touching the database.
+ * Card image priority: the location's uploaded card photo > featured image >
+ * null (logo or icon). Street View snapshots are never used, even when saved.
  */
 class BusinessImagePriorityTest extends TestCase
 {
-    private function business(array $attributes, ?string $streetviewImage): Business
+    private function business(array $attributes, array $location = []): Business
     {
         $business = new Business($attributes);
-
-        $location = $streetviewImage === null
-            ? null
-            : new BusinessLocation(['streetview_image' => $streetviewImage]);
-
-        $business->setRelation('primaryLocation', $location);
+        $business->setRelation('primaryLocation', $location ? new BusinessLocation($location) : null);
 
         return $business;
     }
 
-    public function test_curated_photo_wins_over_street_view_and_featured(): void
+    public function test_location_card_photo_wins(): void
     {
-        $business = $this->business([
-            'listing_image' => 'businesses/listing/curated.jpg',
-            'featured_image' => 'businesses/featured.jpg',
-        ], streetviewImage: 'businesses/streetview/sv.jpg');
+        $business = $this->business(['featured_image' => 'businesses/featured.jpg'], [
+            'listing_image' => 'businesses/listing/card.jpg',
+            'streetview_image' => 'businesses/streetview/sv.jpg',
+        ]);
 
-        $this->assertStringContainsString('curated.jpg', $business->listingImageUrl);
-        $this->assertFalse($business->hasStreetView);
+        $this->assertStringContainsString('card.jpg', $business->listingImageUrl);
     }
 
-    public function test_street_view_used_when_no_curated_photo(): void
+    public function test_street_view_is_never_used(): void
     {
-        $business = $this->business([
-            'featured_image' => 'businesses/featured.jpg',
-        ], streetviewImage: 'businesses/streetview/sv.jpg');
-
-        $this->assertStringContainsString('sv.jpg', $business->listingImageUrl);
-        $this->assertTrue($business->hasStreetView);
-    }
-
-    public function test_featured_image_used_when_no_curated_or_street_view(): void
-    {
-        $business = $this->business([
-            'featured_image' => 'businesses/featured.jpg',
-        ], streetviewImage: null);
+        $business = $this->business(['featured_image' => 'businesses/featured.jpg'], [
+            'streetview_image' => 'businesses/streetview/sv.jpg',
+        ]);
 
         $this->assertStringContainsString('featured.jpg', $business->listingImageUrl);
-        $this->assertFalse($business->hasStreetView);
     }
 
-    public function test_null_when_no_images_at_all(): void
+    public function test_null_when_only_street_view_exists(): void
     {
-        $business = $this->business([], streetviewImage: null);
+        $business = $this->business(['logo' => 'businesses/logos/logo.png'], [
+            'streetview_image' => 'businesses/streetview/sv.jpg',
+        ]);
 
         $this->assertNull($business->listingImageUrl);
-        $this->assertFalse($business->hasStreetView);
+        $this->assertStringContainsString('logo.png', $business->avatarUrl);
     }
 }

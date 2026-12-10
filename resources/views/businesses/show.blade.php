@@ -3,7 +3,7 @@
 @section('title', $business->name)
 @section('description', $business->description ? Str::limit(strip_tags($business->description), 160) : 'Learn more about ' . $business->name . ' in Downtown Bellefontaine, Ohio.')
 @if($business->listingImageUrl)
-    @section('og_image', \App\Support\Media::url($business->featured_image))
+    @section('og_image', $business->listingImageUrl)
 @endif
 
 @push('head')
@@ -61,14 +61,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {{-- Main Content --}}
             <div class="lg:col-span-2">
-                {{-- Top image: the business's featured / curated photo. Street View
-                     lives in the sidebar, so it is not used here. --}}
+                {{-- Top image: the featured photo, else the location's uploaded
+                     listing photo. Street View is not used anywhere. --}}
                 @php
-                    // Top hero = the featured photo (falling back to a legacy business-level
-                    // override). The per-location override belongs to the sidebar, not here.
                     $topImage = $business->featured_image
                         ? \App\Support\Media::url($business->featured_image)
-                        : ($business->listing_image ? \App\Support\Media::url($business->listing_image) : null);
+                        : ($business->listing_image ? \App\Support\Media::url($business->listing_image) : $business->listingImageUrl);
                     $topCredit = (! $business->featured_image && $business->listing_image) ? $business->listing_image_credit : null;
                 @endphp
                 @if($topImage)
@@ -140,31 +138,10 @@
             <div class="lg:col-span-1">
                 <div class="bg-theme-secondary rounded-lg shadow border border-theme p-6 sticky top-6">
                     @php
+                        // Right column is the map only (no Street View or extra photo).
                         $primaryLoc = $business->primaryLocation ?? $business->locations->first();
-                        // A per-location override (Google photo / upload) replaces Street View here.
-                        $locOverride = $primaryLoc?->listing_image;
-                        $streetview = $primaryLoc?->streetview_image;
-                        $sidebarImage = null; $sidebarIsSV = false; $sidebarLabel = null;
-                        if ($locOverride) {
-                            $sidebarImage = \App\Support\Media::url($locOverride);
-                            $sidebarLabel = $primaryLoc?->listing_image_credit ? 'Photo · via Google' : null;
-                        } elseif ($streetview) {
-                            $sidebarImage = \App\Support\Media::url($streetview);
-                            $sidebarIsSV = true;
-                            $sidebarLabel = 'Street View';
-                        }
                         $hasMap = $primaryLoc && $primaryLoc->latitude;
                     @endphp
-
-                    {{-- Street View / override photo --}}
-                    @if($sidebarImage)
-                        <figure class="mb-4">
-                            <img src="{{ $sidebarImage }}" alt="{{ $business->name }}" class="w-full h-44 object-cover rounded-lg border border-theme {{ $sidebarIsSV ? 'streetview-img' : '' }}">
-                            @if($sidebarLabel)
-                                <figcaption class="mt-1 text-xs text-theme-tertiary">{{ $sidebarLabel }}</figcaption>
-                            @endif
-                        </figure>
-                    @endif
 
                     {{-- Map --}}
                     @if($hasMap)
@@ -189,7 +166,7 @@
                     @endif
 
                     {{-- Info --}}
-                    <h2 class="text-lg font-semibold text-theme-primary mb-4 {{ ($sidebarImage || $hasMap) ? 'pt-6 border-t border-theme' : '' }}">Contact Information</h2>
+                    <h2 class="text-lg font-semibold text-theme-primary mb-4 {{ $hasMap ? 'pt-6 border-t border-theme' : '' }}">Contact Information</h2>
 
                     <div class="space-y-4">
                         {{-- Location --}}

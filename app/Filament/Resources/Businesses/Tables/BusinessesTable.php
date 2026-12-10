@@ -7,6 +7,8 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
@@ -37,6 +39,9 @@ class BusinessesTable
                     ->label('Locations')
                     ->sortable()
                     ->toggleable(),
+                ToggleColumn::make('is_featured')
+                    ->label('Featured')
+                    ->sortable(),
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -62,6 +67,8 @@ class BusinessesTable
                         'rejected' => 'Rejected',
                         'inactive' => 'Inactive',
                     ]),
+                TernaryFilter::make('is_featured')
+                    ->label('Featured'),
                 SelectFilter::make('categories')
                     ->relationship('categories', 'name')
                     ->preload()

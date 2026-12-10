@@ -5,8 +5,7 @@
 ])
 
 @php
-    $sv = $business->hasStreetView;
-    $listing = $business->listingImageUrl;               // Street View snapshot, else featured image
+    $listing = $business->listingImageUrl;               // uploaded listing photo, else featured image
     $logo = $business->logo ? \App\Support\Media::url($business->logo) : null;
     $featured = $business->featured_image ? \App\Support\Media::url($business->featured_image) : null;
     $avatar = $logo ?: $featured;                         // small badge (prefer a real logo)
@@ -15,9 +14,9 @@
 
 <div class="relative w-full {{ $height }} overflow-hidden">
     @if($listing)
-        {{-- Resolved listing image: override, Street View (enhanced), or featured --}}
+        {{-- Resolved listing image: uploaded listing photo or featured image --}}
         <img src="{{ $listing }}" alt="{{ $business->name }}"
-             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 {{ $sv ? 'streetview-img' : '' }}">
+             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
     @elseif($logo)
         {{-- Logo-only business: show it contained --}}
         <div class="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center p-4">
@@ -28,6 +27,12 @@
         <div class="w-full h-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
             <i class="fa-duotone fa-light {{ $icon }} text-4xl text-primary-300 dark:text-primary-700"></i>
         </div>
+    @endif
+
+    @if($business->is_featured)
+        <span class="absolute top-2 right-2 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider bg-accent-500 text-white px-2 py-1 rounded-md shadow">
+            <i class="fa-duotone fa-light fa-star text-[10px]"></i> Featured
+        </span>
     @endif
 
     @if($showAvatar)

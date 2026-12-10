@@ -22,7 +22,7 @@ class BusinessForm
     {
         return $schema
             ->components([
-                // Two independent column stacks so the tall Locations/Street View
+                // Two independent column stacks so the tall Locations
                 // section doesn't leave a big gap next to the shorter sections.
                 Grid::make(2)
                     ->columnSpanFull()
@@ -60,6 +60,11 @@ class BusinessForm
                                         ->multiple()
                                         ->preload()
                                         ->searchable()
+                                        ->columnSpanFull(),
+                                    Toggle::make('is_featured')
+                                        ->label('Featured')
+                                        ->helperText('Featured listings show first, with a "Featured" tag, in the directory and on the Shop, Eat, Stay and Play pages.')
+                                        ->default(false)
                                         ->columnSpanFull(),
                                 ]),
 
@@ -125,7 +130,7 @@ class BusinessForm
                                         ->directory('businesses')
                                         ->imageEditor()
                                         ->columnSpanFull()
-                                        ->helperText('The big photo shown at the top of the business page. Upload one here, or pick from Google below. The Street View / Google photo / override for the sidebar is set per location under "Locations".'),
+                                        ->helperText('The main photo for this business: shown at the top of its page and on directory cards. Upload one here, or pick from Google below.'),
 
                                     // Alternative to uploading: apply a Google Places photo as
                                     // the featured image. The business observer downloads the
@@ -160,15 +165,7 @@ class BusinessForm
                                             Hidden::make('latitude'),
                                             Hidden::make('longitude'),
 
-                                            // Street View listing image — frame it in the panorama below.
-                                            View::make('filament.forms.streetview-picker')
-                                                ->columnSpanFull(),
-                                            Hidden::make('streetview_pano_id'),
-                                            Hidden::make('streetview_heading'),
-                                            Hidden::make('streetview_pitch'),
-                                            Hidden::make('streetview_zoom'),
-
-                                            // Option 2 — pick an owner/visitor photo from the
+                                            // Optional: pick an owner/visitor photo from the
                                             // business's Google listing. The picker stashes the
                                             // chosen URL in places_photo_url; the location observer
                                             // downloads it into listing_image on save.
@@ -177,9 +174,9 @@ class BusinessForm
                                             Hidden::make('places_photo_url'),
                                             Hidden::make('listing_image_credit'),
 
-                                            // Option 3 — manual override upload for this location.
+                                            // Optional: manual card photo upload for this location.
                                             FileUpload::make('listing_image')
-                                                ->label('Listing photo (overrides Street View)')
+                                                ->label('Directory card photo (optional)')
                                                 ->image()
                                                 ->disk('public')
                                                 ->directory('businesses/listing')
@@ -189,7 +186,7 @@ class BusinessForm
                                                 ->imageResizeTargetHeight('800')
                                                 ->maxSize(8192)
                                                 ->columnSpanFull()
-                                                ->helperText('Optional. When set, this photo is the big listing image for this location, instead of Street View. Best when Google Street View is out of date.'),
+                                                ->helperText('Optional. When set, directory cards use this photo instead of the featured image. Leave empty to use the featured image.'),
 
                                             TextInput::make('phone')
                                                 ->tel()

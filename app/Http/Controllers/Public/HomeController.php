@@ -37,7 +37,7 @@ class HomeController extends Controller
         $featured = $withRelations(Business::approved())
             ->where(function ($q) {
                 $q->whereNotNull('featured_image')
-                    ->orWhereHas('primaryLocation', fn ($q) => $q->whereNotNull('streetview_image'));
+                    ->orWhereHas('primaryLocation', fn ($q) => $q->whereNotNull('listing_image'));
             })
             ->inRandomOrder()
             ->take(6)

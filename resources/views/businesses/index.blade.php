@@ -24,14 +24,33 @@
             </a>
         </div>
 
+        {{-- Search --}}
+        @php $q = $search !== '' ? ['q' => $search] : []; @endphp
+        <form method="GET" action="{{ isset($category) ? route('businesses.category', $category) : route('businesses.index') }}" role="search" class="mb-6">
+            <label for="directory-search" class="sr-only">Search businesses</label>
+            <div class="relative max-w-xl">
+                <span class="absolute inset-y-0 left-4 flex items-center text-theme-tertiary pointer-events-none"><i class="fa-duotone fa-light fa-magnifying-glass"></i></span>
+                <input id="directory-search" type="search" name="q" value="{{ $search }}" maxlength="100"
+                       placeholder="Search businesses, like pizza"
+                       class="w-full pl-11 pr-28 py-3 rounded-full border border-theme bg-theme-secondary text-theme-primary placeholder:text-theme-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-5 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors">Search</button>
+            </div>
+            @if($search !== '')
+                <p class="mt-3 text-sm text-theme-secondary">
+                    {{ $businesses->total() }} {{ Str::plural('result', $businesses->total()) }} for <span class="font-semibold text-theme-primary">"{{ $search }}"</span>@isset($category) in {{ $category->name }}@endisset.
+                    <a href="{{ isset($category) ? route('businesses.category', $category) : route('businesses.index') }}" class="text-primary-700 dark:text-primary-300 font-semibold hover:underline ml-1">Clear search</a>
+                </p>
+            @endif
+        </form>
+
         {{-- Category Filter --}}
         <div class="mb-8 flex flex-wrap gap-2">
-            <a href="{{ route('businesses.index') }}"
+            <a href="{{ route('businesses.index', $q) }}"
                class="px-4 py-2 rounded-full text-sm font-medium transition-colors {{ !isset($category) ? 'bg-primary-600 text-white' : 'bg-theme-secondary text-theme-secondary hover:bg-primary-100 dark:hover:bg-primary-900' }}">
                 All
             </a>
             @foreach($categories as $cat)
-                <a href="{{ route('businesses.category', $cat) }}"
+                <a href="{{ route('businesses.category', [$cat] + $q) }}"
                    class="px-4 py-2 rounded-full text-sm font-medium transition-colors {{ isset($category) && $category->id === $cat->id ? 'bg-primary-600 text-white' : 'bg-theme-secondary text-theme-secondary hover:bg-primary-100 dark:hover:bg-primary-900' }}">
                     {{ $cat->name }}
                 </a>
@@ -40,7 +59,11 @@
 
         @if($businesses->isEmpty())
             <div class="bg-theme-secondary rounded-lg p-8 text-center">
-                <p class="text-theme-secondary">No businesses found. Check back soon!</p>
+                @if($search !== '')
+                    <p class="text-theme-secondary">No businesses match "{{ $search }}". Try a shorter word, or browse the categories above.</p>
+                @else
+                    <p class="text-theme-secondary">No businesses found. Check back soon!</p>
+                @endif
             </div>
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

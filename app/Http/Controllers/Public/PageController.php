@@ -96,7 +96,7 @@ class PageController extends Controller
                 $query->where('business_categories.id', $category->id);
             })
             ->with(['categories', 'locations', 'primaryLocation'])
-            ->orderBy('name')
+            ->featuredFirst()
             ->get();
     }
 }

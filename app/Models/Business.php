@@ -36,6 +36,7 @@ class Business extends Model
         'hours',
         'social_links',
         'status',
+        'is_featured',
         'approved_at',
     ];
 
@@ -45,6 +46,7 @@ class Business extends Model
             'hours' => 'array',
             'social_links' => 'array',
             'approved_at' => 'datetime',
+            'is_featured' => 'boolean',
         ];
     }
 
@@ -85,12 +87,11 @@ class Business extends Model
 
     /**
      * The listing image used on cards / OG, in priority order:
-     * 1. the primary location's curated override (manual upload / Google photo),
-     * 2. the primary location's saved Street View snapshot,
-     * 3. the uploaded featured image, else null (placeholder).
+     * 1. the primary location's uploaded listing photo (set in admin),
+     * 2. the uploaded featured image, else null (logo or placeholder).
      *
-     * The location image (override or Street View) is preferred over the featured
-     * photo, which is the profile's top hero.
+     * Google Street View snapshots are no longer shown anywhere on the site; the
+     * saved snapshots stay in the database untouched.
      */
     public function getListingImageUrlAttribute(): ?string
     {
@@ -98,10 +99,6 @@ class Business extends Model
 
         if ($loc?->listing_image) {
             return Media::url($loc->listing_image);
-        }
-
-        if ($loc?->streetview_image) {
-            return Media::url($loc->streetview_image);
         }
 
         return $this->featured_image ? Media::url($this->featured_image) : null;
@@ -117,17 +114,6 @@ class Business extends Model
         }
 
         return $this->featured_image ? Media::url($this->featured_image) : null;
-    }
-
-    /**
-     * Whether the listing image is a Street View snapshot (drives the vibrance
-     * filter + logo-avatar de-dup). A curated photo override is NOT enhanced.
-     */
-    public function getHasStreetViewAttribute(): bool
-    {
-        $loc = $this->primaryLocation;
-
-        return ! $loc?->listing_image && (bool) $loc?->streetview_image;
     }
 
     /**
@@ -154,6 +140,12 @@ class Business extends Model
     public function isActive(): bool
     {
         return $this->isApproved();
+    }
+
+    /** Featured listings first, then A to Z. */
+    public function scopeFeaturedFirst($query)
+    {
+        return $query->orderByDesc('is_featured')->orderBy('name');
     }
 
     public function scopeApproved($query)

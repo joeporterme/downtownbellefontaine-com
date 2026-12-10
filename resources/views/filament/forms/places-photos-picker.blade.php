@@ -59,7 +59,7 @@
 >
     <label class="dtb-pp-label">Google photos</label>
     <p class="dtb-pp-hint">
-        Pull owner- and visitor-uploaded photos from this business&rsquo;s Google listing and pick one as the listing image. It overrides the Street View snapshot (same as an uploaded photo). Prefer the manual upload above when you have your own photo.
+        Pull owner- and visitor-uploaded photos from this business&rsquo;s Google listing and pick one as the directory card photo (same as uploading one). Prefer the manual upload above when you have your own photo.
     </p>
 
     <button type="button" class="dtb-pp-btn" @click="loadPhotos()" x-show="!loading" x-bind:disabled="loading">
@@ -67,11 +67,11 @@
     </button>
     <span x-show="loading" class="dtb-pp-status">Loading photos from Google&hellip;</span>
 
-    {{-- The image currently applied to this location (overrides Street View) --}}
+    {{-- The card photo currently applied to this location --}}
     <template x-if="currentImage && !selectedUrl">
         <div class="dtb-pp-selected-wrap">
             <img class="dtb-pp-selected-img" :src="currentImage" alt="Current listing image">
-            <div class="dtb-pp-note" style="margin-top:0">&#10003; This is the current listing image for this location (it overrides Street View).</div>
+            <div class="dtb-pp-note" style="margin-top:0">&#10003; This is the current directory card photo for this location.</div>
         </div>
     </template>
 
